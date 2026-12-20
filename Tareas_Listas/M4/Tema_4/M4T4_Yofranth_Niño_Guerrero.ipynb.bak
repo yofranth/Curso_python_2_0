@@ -1,0 +1,1508 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Módulo 4 · Tarea 4 - NumPy y pandas para análisis de datos\n",
+    "\n",
+    "Esta tarea se centra en el uso de NumPy y pandas para el manejo y análisis de datos en Python.\n",
+    "\n",
+    "**Nombre del alumno:** Yofranth Niño Guerrero"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Apartado 1. Trabajando con NumPy"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Array del 10 al 100:\n",
+       "[10 11 12 13 14 15 16 17 18 19] ... [91 92 93 94 95 96 97 98 99 100]\n",
+       "\n",
+       "Array invertido:\n",
+       "[100  99  98  97  96  95  94  93  92  91] ... [19 18 17 16 15 14 13 12 11 10]"
+      ]
+     },
+     "execution_count": 1,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Importamos numpy con alias\n",
+    "import numpy as np\n",
+    "\n",
+    "# 1. Creamos un array con valores del 10 al 100\n",
+    "array_10_100 = np.arange(10, 101)\n",
+    "print(\"Array del 10 al 100:\")\n",
+    "print(array_10_100[:10], \"...\", array_10_100[-10:])\n",
+    "\n",
+    "# 2. Invertimos el array\n",
+    "array_invertido = array_10_100[::-1]\n",
+    "print(\"\\nArray invertido:\")\n",
+    "print(array_invertido[:10], \"...\", array_invertido[-10:])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Array 3x3:\n",
+       "[[0 1 2]\n",
+       " [3 4 5]\n",
+       " [6 7 8]]\n",
+       "\n",
+       "Array identidad 6x6:\n",
+       "[[1. 0. 0. 0. 0. 0.]\n",
+       " [0. 1. 0. 0. 0. 0.]\n",
+       " [0. 1. 0. 0. 0. 0.]\n",
+       " [0. 0. 1. 0. 0. 0.]\n",
+       " [0. 0. 0. 1. 0. 0.]\n",
+       " [0. 0. 0. 0. 1. 0.]\n",
+       " [0. 0. 0. 0. 0. 1.]]\n",
+       "\n",
+       "Array aleatorio 3x3x3 (primer plano):\n",
+       "[[0.37914677 0.54778839 0.8290093 ]\n",
+       " [0.01932828 0.26555342 0.1414191 ]\n",
+       " [0.9759168  0.11657249 0.80351466]]\n",
+       "... (segundo plano)\n",
+       "[[0.43675389 0.19906175 0.49187803]\n",
+       " [0.5383053  0.53332341 0.05879836]\n",
+       " [0.37019936 0.95521553 0.27011543]]\n",
+       "... (tercer plano)\n",
+       "[[0.59947574 0.26141147 0.04139843]\n",
+       " [0.74330311 0.83113073 0.57833452]\n",
+       " [0.8431162  0.67461603 0.4856853 ]]"
+      ]
+     },
+     "execution_count": 2,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# 3. Creamos un array 3x3 con valores del 0 al 8\n",
+    "array_3x3 = np.arange(9).reshape(3, 3)\n",
+    "print(\"Array 3x3:\")\n",
+    "print(array_3x3)\n",
+    "\n",
+    "# 4. Creamos un array identidad 6x6\n",
+    "identidad_6x6 = np.eye(6)\n",
+    "print(\"\\nArray identidad 6x6:\")\n",
+    "print(identidad_6x6)\n",
+    "\n",
+    "# 5. Creamos un array aleatorio 3x3x3\n",
+    "array_aleatorio = np.random.rand(3, 3, 3)\n",
+    "print(\"\\nArray aleatorio 3x3x3 (primer plano):\")\n",
+    "print(array_aleatorio[0])\n",
+    "print(\"... (segundo plano)\")\n",
+    "print(array_aleatorio[1])\n",
+    "print(\"... (tercer plano)\")\n",
+    "print(array_aleatorio[2])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Array A: [0.75879227 0.67772193 0.5011728  0.23091667 0.76612789]\n",
+       "Array B: [0.78251296 0.13081011 0.07192017 0.3944931  0.22136984]\n",
+       "\n",
+       "array_equal: False\n",
+       "allclose: False\n",
+       "Elementos iguales: [False False False False False]\n",
+       "Todos iguales: False"
+      ]
+     },
+     "execution_count": 3,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# 6. Creamos dos arrays aleatorios A y B\n",
+    "A = np.random.rand(5)\n",
+    "B = np.random.rand(5)\n",
+    "\n",
+    "print(\"Array A:\", A)\n",
+    "print(\"Array B:\", B)\n",
+    "\n",
+    "# Verificamos si son iguales\n",
+    "# Opción 1: array_equal (comparación directa)\n",
+    "print(f\"\\narray_equal: {np.array_equal(A, B)}\")\n",
+    "\n",
+    "# Opción 2: allclose (permitiendo diferencias numéricas)\n",
+    "print(f\"allclose: {np.allclose(A, B)}\")\n",
+    "\n",
+    "# Opción 3: comparación elemento a elemento\n",
+    "print(f\"Elementos iguales: {A == B}\")\n",
+    "print(f\"Todos iguales: {np.all(A == B)}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Apartado 2. NumPy: conversión de valores"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Array de dólares (primeros 10):\n",
+       "[807 723 372 487 539 777 279 699 671 795]"
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# 1. Creamos un array de 100 valores aleatorios enteros entre 1 y 1000\n",
+    "dolares = np.random.randint(1, 1001, 100)\n",
+    "print(\"Array de dólares (primeros 10):\")\n",
+    "print(dolares[:10])\n",
+    "\n",
+    "# 2. Creamos otro array para euros (copia del original por ahora)\n",
+    "euros = dolares.copy()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Array de euros (primeros 10 valores redondeados a 2 decimales):\n",
+       "[705.65 632.20 325.28 425.84 471.31 679.42 243.96 611.21 586.73 695.16]\n",
+       "\n",
+       "Valor mínimo: 0.87 EUR\n",
+       "Valor máximo: 873.54 EUR\n",
+       "Media: 434.99 EUR"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# 3. Convertimos dólares a euros\n",
+    "# 1 EUR = 1,14362 USD  =>  USD a EUR: dividir por 1,14362\n",
+    "# 1 USD = 0,874413 EUR =>  USD a EUR: multiplicar por 0,874413\n",
+    "\n",
+    "euros = dolares * 0.874413\n",
+    "\n",
+    "# 4. Redondeamos a 2 decimales\n",
+    "euros_redondeado = np.round(euros, 2)\n",
+    "\n",
+    "print(\"Array de euros (primeros 10 valores redondeados a 2 decimales):\")\n",
+    "print(euros_redondeado[:10])\n",
+    "print(f\"\\nValor mínimo: {euros_redondeado.min():.2f} EUR\")\n",
+    "print(f\"Valor máximo: {euros_redondeado.max():.2f} EUR\")\n",
+    "print(f\"Media: {euros_redondeado.mean():.2f} EUR\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Apartado 3. pandas y dataset tips de seaborn"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Primeros 5 registros del dataset tips:"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    },
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: middle;\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        font-weight: bold;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe {\n",
+       "        border-collapse: collapse;\n",
+       "        border-spacing: 0;\n",
+       "        border: 1px solid #ccc;\n",
+       "        overflow: hidden;\n",
+       "        font-family: Arial, sans-serif;\n",
+       "        font-size: 14px;\n",
+       "        line-height: 1.2;\n",
+       "        color: #333;\n",
+       "        background-color: #fff;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border: 1px solid #ccc;\n",
+       "        padding: 4px 8px;\n",
+       "        text-align: left;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tr:nth-child(odd) {\n",
+       "        background-color: #f9f9f9;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td {\n",
+       "        white-space: nowrap;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td:last-child, .dataframe th:last-child {\n",
+       "        border-right: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th:first-child, .dataframe td:first-child {\n",
+       "        border-left: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-bottom: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        border-bottom: 2px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-right: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tr:last-child td, .dataframe tr:last-child th {\n",
+       "        border-bottom: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-left: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th {\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        border-top: 0;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-top: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border: 1px solid #ccc;\n",
+       "        padding: 4px 8px;\n",
+       "        text-align: left;\n",
+       "    }\n",
+       "    .dataframe thead th {\n",
+       "        border-bottom: 2px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-right: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe tr:last-child td, .dataframe tr:last-child th {\n",
+       "        border-bottom: 0;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-left: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe th:first-child, .dataframe td:first-child {\n",
+       "        border-left: 0;\n",
+       "    }\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-bottom: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe thead th {\n",
+       "        border-bottom: 2px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-right: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe tr:last-child td, .dataframe tr:last-child th {\n",
+       "        border-bottom: 0;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-left: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe th:first-child, .dataframe td:first_child {\n",
+       "        border-left: 0;\n",
+       "    }\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-top: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe thead th {\n",
+       "        border-top: 0;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>total_bill</th>\n",
+       "      <th>tip</th>\n",
+       "      <th>sex</th>\n",
+       "      <th>smoker</th>\n",
+       "      <th>day</th>\n",
+       "      <th>time</th>\n",
+       "      <th>size</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>16.99</td>\n",
+       "      <td>1.01</td>\n",
+       "      <td>Female</td>\n",
+       "      <td>No</td>\n",
+       "      <td>Sun</td>\n",
+       "      <td>Dinner</td>\n",
+       "      <td>2</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>10.34</td>\n",
+       "      <td>1.66</td>\n",
+       "      <td>Male</td>\n",
+       "      <td>No</td>\n",
+       "      <td>Sun</td>\n",
+       "      <td>Dinner</td>\n",
+       "      <td>2</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <th>21.01</th>\n",
+       "      <td>3.50</td>\n",
+       "      <td>Male</td>\n",
+       "      <td>No</td>\n",
+       "      <td>Sun</td>\n",
+       "      <td>Dinner</td>\n",
+       "      <td>2</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <th>23.68</th>\n",
+       "      <td>3.31</td>\n",
+       "      <td>Male</td>\n",
+       "      <td>No</td>\n",
+       "      <td>Sun</td>\n",
+       "      <td>Dinner</td>\n",
+       "      <td>2</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <th>24.59</th>\n",
+       "      <td>3.61</td>\n",
+       "      <td>Female</td>\n",
+       "      <td>No</td>\n",
+       "      <td>Sun</td>\n",
+       "      <td>Dinner</td>\n",
+       "      <td>2</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "    total_bill  tip     sex smoker  day    time  size\n",
+       "0       16.99  1.01  Female     No  Sun  Dinner     2\n",
+       "1       10.34  1.66    Male     No  Sun  Dinner     2\n",
+       "2       21.01  3.50    Male     No  Sun  Dinner     2\n",
+       "3       23.68  3.31    Male     No  Sun  Dinner     2\n",
+       "4       24.59  3.61  Female     No  Sun  Dinner     2"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Importamos pandas y seaborn\n",
+    "import pandas as pd\n",
+    "import seaborn as sns\n",
+    "\n",
+    "# Cargamos el dataset tips\n",
+    "df = sns.load_dataset(\"tips\")\n",
+    "\n",
+    "# Mostramos los 5 primeros registros\n",
+    "print(\"Primeros 5 registros del dataset tips:\")\n",
+    "df.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Descripción de las columnas:\n",
+       "total_bill: importe total de la cuenta (USD)\n",
+       "tip: propina (USD)\n",
+       "sex: sexo de la persona que pagó\n",
+       "smoker: si había fumadores en la mesa\n",
+       "day: día de la semana\n",
+       "time: momento del día\n",
+       "size: número de personas en la mesa\n",
+       "\n",
+       "Número total de registros: 244"
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Descripción del dataset\n",
+    "print(\"Descripción de las columnas:\")\n",
+    "print(\n",
+    "    \"total_bill: importe total de la cuenta (USD)\",\n",
+    "    \"tip: propina (USD)\",\n",
+    "    \"sex: sexo de la persona que pagó\",\n",
+    "    \"smoker: si había fumadores en la mesa\",\n",
+    "    \"day: día de la semana\",\n",
+    "    \"time: momento del día\",\n",
+    "    \"size: número de personas en la mesa\",\n",
+    "    sep=\"\\n\"\n",
+    ")\n",
+    "\n",
+    "# Número total de registros\n",
+    "print(f\"\\nNúmero total de registros: {len(df)}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Propina media: 2.99 EUR\n",
+       "Cuenta media: 19.79 EUR"
+      ]
+     },
+     "execution_count": 8,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Propina media y cuenta media\n",
+    "media_propina = df['tip'].mean()\n",
+    "media_cuenta = df['total_bill'].mean()\n",
+    "\n",
+    "print(f\"Propina media: {media_propina:.2f} EUR\")\n",
+    "print(f\"Cuenta media: {media_cuenta:.2f} EUR\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "5 filas con mayor porcentaje de propina:\n",
+       "      total_bill  tip   pct_tip\n",
+       "170       8.25  2.00  24.242424\n",
+       "172       8.77  2.00  22.805017\n",
+       "176       9.07  2.00  22.050717\n",
+       "241       9.60  2.00  20.833333\n",
+       "232       9.68  2.00  20.661157"
+      ]
+     },
+     "execution_count": 9,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Creamos la columna pct_tip (porcentaje de propina)\n",
+    "df['pct_tip'] = (df['tip'] / df['total_bill']) * 100\n",
+    "\n",
+    "# 5 primeras filas con mayor porcentaje\n",
+    "print(\"5 filas con mayor porcentaje de propina:\")\n",
+    "df.nlargest(5, 'pct_tip')[['total_bill', 'tip', 'pct_tip']]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "10 cuentas más altas:\n",
+       "     total_bill   tip    pct_tip\n",
+       "155       50.81  10.00  19.681165\n",
+       "183       48.27   5.00  10.358401\n",
+       "170       48.17   5.00  10.380112\n",
+       "232       45.35   3.50   7.717751\n",
+       "197       44.30   3.50   7.900677\n",
+       "142       43.11   5.00  11.598237\n",
+       "208       41.19   5.00  12.138869\n",
+       "210       40.55   3.00   7.398274\n",
+       "177       40.17   4.73  11.774956\n",
+       "217       39.42   5.00  12.683917"
+      ]
+     },
+     "execution_count": 10,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# 10 cuentas más altas con su propina y porcentaje\n",
+    "print(\"10 cuentas más altas:\")\n",
+    "df.nlargest(10, 'total_bill')[['total_bill', 'tip', 'pct_tip']]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Promedio de propina por día:\n",
+       "day\n",
+       "Sun    3.607143\n",
+       "Sat    3.173469\n",
+       "Fri    2.734737\n",
+       "Thu    2.571429\n",
+       "Name: tip, dtype: float64"
+      ]
+     },
+     "execution_count": 11,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Promedio de propina por día ordenado de mayor a menor\n",
+    "print(\"Promedio de propina por día:\")\n",
+    "promedio_por_dia = df.groupby('day')['tip'].mean().sort_values(ascending=False)\n",
+    "print(promedio_por_dia)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Promedio de pct_tip por sexo:\n",
+       "sex\n",
+       "Female    15.290097\n",
+       "Male      15.583497\n",
+       "Name: pct_tip, dtype: float64\n",
+       "\n",
+       "Promedio de pct_tip por condición de fumador:\n",
+       "smoker\n",
+       "No     15.699504\n",
+       "Yes    14.889853\n",
+       "Name: pct_tip, dtype: float64"
+      ]
+     },
+     "execution_count": 12,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Promedio de pct_tip por sexo y por condición de fumador\n",
+    "print(\"Promedio de pct_tip por sexo:\")\n",
+    "print(df.groupby('sex')['pct_tip'].mean())\n",
+    "\n",
+    "print(\"\\nPromedio de pct_tip por condición de fumador:\")\n",
+    "print(df.groupby('smoker')['pct_tip'].mean())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Día con cuenta más alta: Sat\n",
+       "Momento: Dinner\n",
+       "Importe: 50.81 EUR"
+      ]
+     },
+     "execution_count": 13,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Día y momento con cuenta más alta\n",
+    "indice_max = df['total_bill'].idxmax()\n",
+    "fila_max = df.loc[indice_max]\n",
+    "\n",
+    "print(f\"Día con cuenta más alta: {fila_max['day']}\")\n",
+    "print(f\"Momento: {fila_max['time']}\")\n",
+    "print(f\"Importe: {fila_max['total_bill']} EUR\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Registros por momento:\n",
+       "Dinner    176\n",
+       "Lunch      68\n",
+       "Name: time, dtype: int64\n",
+       "\n",
+       "Propina media por tamaño de mesa:\n",
+       "size\n",
+       "1    17.492448\n",
+       "2    15.271987\n",
+       "3    14.523629\n",
+       "4    14.833399\n",
+       "5    13.825845\n",
+       "6    14.200000\n",
+       "Name: pct_tip, dtype: float64\n",
+       "\n",
+       "Mayor porcentaje de propina: 1 personas"
+      ]
+     },
+     "execution_count": 14,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Registros de Lunch y Dinner\n",
+    "print(\"Registros por momento:\")\n",
+    "print(df['time'].value_counts())\n",
+    "\n",
+    "# Propina media por tamaño de mesa\n",
+    "print(\"\\nPropina media por tamaño de mesa:\")\n",
+    "propina_por_tamano = df.groupby('size')['pct_tip'].mean()\n",
+    "print(propina_por_tamano)\n",
+    "print(f\"\\nMayor porcentaje de propina: {propina_por_tamano.idxmax()} personas\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Mesas de 5+ personas: 15 registros\n",
+       "Pct_tip medio de mesas grandes: 13.97%"
+      ]
+     },
+     "execution_count": 15,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Mesas de 5 o más personas\n",
+    "mesas_grandes = df[df['size'] >= 5]\n",
+    "print(f\"Mesas de 5+ personas: {len(mesas_grandes)} registros\")\n",
+    "print(f\"Pct_tip medio de mesas grandes: {mesas_grandes['pct_tip'].mean():.2f}%\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Facturación total y propinas por día:\n",
+       "      total_bill     tip\n",
+       "day\n",
+       "Fri   704.65  103.92\n",
+       "Sat  1884.42  311.00\n",
+       "Sun  1509.78  403.58\n",
+       "Thu   437.55   72.00"
+      ]
+     },
+     "execution_count": 16,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Facturación total y propinas por día\n",
+    "print(\"Facturación total y propinas por día:\")\n",
+    "resumen_dia = df.groupby('day').agg({\n",
+    "    'total_bill': 'sum',\n",
+    "    'tip': 'sum'\n",
+    "})\n",
+    "print(resumen_dia)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Correlación entre total_bill y tip: 0.6757\n",
+       "\n",
+       "Interpretación: La correlación es positiva y moderada.\n",
+       "Esto indica que a medida que aumenta la cuenta, también tiende a aumentar la propina,\n",
+       "pero no es una relación lineal fuerte (correlación < 1)."
+      ]
+     },
+     "execution_count": 17,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Correlación entre total_bill y tip\n",
+    "correlacion = df['total_bill'].corr(df['tip'])\n",
+    "print(f\"Correlación entre total_bill y tip: {correlacion:.4f}\")\n",
+    "print(\"\\nInterpretación: La correlación es positiva y moderada.\")\n",
+    "print(\"Esto indica que a medida que aumenta la cuenta, también tiende a aumentar la propina,\")\n",
+    "print(\"pero no es una relación lineal fuerte (correlación < 1).\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Exportando tips_resumen.csv..."
+      ]
+     },
+     "execution_count": 18,
+     "metadata": {},
+     "output_type": "execute_result"
+    },
+    {
+     "data": {
+      "text/plain": [
+       "tips_resumen.csv exportado correctamente.\n",
+       "Columnas: day, total_bill_sum, tip_sum, pct_tip_mean, count"
+      ]
+     },
+     "execution_count": 18,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Exportamos resumen a CSV\n",
+    "print(\"Exportando tips_resumen.csv...\")\n",
+    "tips_resumen = df.groupby('day').agg(\n",
+    "    total_bill_sum=('total_bill', 'sum'),\n",
+    "    tip_sum=('tip', 'sum'),\n",
+    "    pct_tip_mean=('pct_tip', 'mean'),\n",
+    "    count=('total_bill', 'count')\n",
+    ").reset_index()\n",
+    "tips_resumen.to_csv('tips_resumen.csv', index=False)\n",
+    "print(\"tips_resumen.csv exportado correctamente.\")\n",
+    "print(f\"Columnas: {', '.join(tips_resumen.columns)}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Ejercicio adicional: Lectura de archivos IMDb"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Apartado 4. pandas y datasets de IMDb"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Dataset titulos:\n",
+       "  Columnas: ['id', 'titulo', 'ano', 'rating']\n",
+       "  Registros: 32\n",
+       "\n",
+       "Dataset titulos:"
+      ]
+     },
+     "execution_count": 19,
+     "metadata": {},
+     "output_type": "execute_result"
+    },
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: middle;\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        font-weight: bold;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe {\n",
+       "        border-collapse: collapse;\n",
+       "        border-spacing: 0;\n",
+       "        border: 1px solid #ccc;\n",
+       "        overflow: hidden;\n",
+       "        font-family: Arial, sans-serif;\n",
+       "        font-size: 14px;\n",
+       "        line-height: 1.2;\n",
+       "        color: #333;\n",
+       "        background-color: #fff;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border: 1px solid #ccc;\n",
+       "        padding: 4px 8px;\n",
+       "        text-align: left;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tr:nth-child(odd) {\n",
+       "        background-color: #f9f9f9;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td:last_child, .dataframe th:last_child {\n",
+       "        border-right: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th:first_child, .dataframe td:first_child {\n",
+       "        border-left: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-bottom: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        border-bottom: 2px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-right: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tr:last_child td, .dataframe tr:last_child th {\n",
+       "        border-bottom: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-left: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th:first_child, .dataframe td:first_child {\n",
+       "        border-left: 0;\n",
+       "    }\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-top: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe thead th {\n",
+       "        border-top: 0;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>id</th>\n",
+       "      <th>titulo</th>\n",
+       "      <th>ano</th>\n",
+       "      <th>rating</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>1</td>\n",
+       "      <td>The Godfather</td>\n",
+       "      <td>1972</td>\n",
+       "      <td>9.2</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2</td>\n",
+       "      <td>The Godfather Part II</td>\n",
+       "      <td>1974</td>\n",
+       "      <td>9.0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>3</td>\n",
+       "      <td>The Dark Knight</td>\n",
+       "      <td>2008</td>\n",
+       "      <td>9.0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <th>4</th>\n",
+       "      <td>12 Angry Men</td>\n",
+       "      <td>1957</td>\n",
+       "      <td>9.0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <th>5</th>\n",
+       "      <td>Suicide Squad</td>\n",
+       "      <td>2016</td>\n",
+       "      <td>6.0</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "    id                    titulo  ano  rating\n",
+       "0   1              The Godfather  1972     9.2\n",
+       "1   2         The Godfather Part II  1974     9.0\n",
+       "2   3              The Dark Knight  2008     9.0\n",
+       "3   4               12 Angry Men  1957     9.0\n",
+       "4   5               Suicide Squad  2016     6.0"
+      ]
+     },
+     "execution_count": 19,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Cargamos los ficheros IMDb como DataFrames\n",
+    "imdb_titulos = pd.read_csv(\"imdb_titulos.csv\")\n",
+    "imdb_elenco = pd.read_csv(\"imdb_elenco.csv\")\n",
+    "\n",
+    "print(\"Dataset titulos:\")\n",
+    "print(f\"  Columnas: {list(imdb_titulos.columns)}\")\n",
+    "print(f\"  Registros: {len(imdb_titulos)}\\n\")\n",
+    "imdb_titulos.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Dataset elenco:\n",
+       "  Columnas: ['pelicula_id', 'actor', 'character_name', 'role']\n",
+       "  Registros: 82\n",
+       "\n",
+       "Dataset elenco:"
+      ],
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: middle;\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "      <th>pelicula_id</th>\n",
+       "      <th>actor</th>\n",
+       "      <th>character_name</th>\n",
+       "      <th>role</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>1</td>\n",
+       "      <td>Marlon Brando</td>\n",
+       "      <td>Don Vito Corleone</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>1</td>\n",
+       "      <td>Al Pacino</td>\n",
+       "      <td>Michael Corleone</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <th>3</th>\n",
+       "      <td>1</td>\n",
+       "      <td>James Caan</td>\n",
+       "      <td>Sonny Corleone</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <th>4</th>\n",
+       "      <td>1</td>\n",
+       "      <td>Robert Duvall</td>\n",
+       "      <td>Tom Hagen</td>\n",
+       "      <td>2</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <th>5</th>\n",
+       "      <td>1</td>\n",
+       "      <td>Diane Keaton</td>\n",
+       "      <td>Kay Adams</td>\n",
+       "      <td>2</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "    pelicula_id         actor character_name  role\n",
+       "0             1  Marlon Brando  Don Vito Corleone     1\n",
+       "1             1     Al Pacino   Michael Corleone     1\n",
+       "2             1   James Caan    Sonny Corleone     1\n",
+       "3             1  Robert Duvall       Tom Hagen     2\n",
+       "4             1   Diane Keaton        Kay Adams     2"
+      ]
+     },
+     "execution_count": 20,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "print(\"Dataset elenco:\")\n",
+    "print(f\"  Columnas: {list(imdb_elenco.columns)}\")\n",
+    "print(f\"  Registros: {len(imdb_elenco)}\\n\")\n",
+    "imdb_elenco.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "5 películas más antiguas:"
+      ],
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: middle;\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        font-weight: bold;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe {\n",
+       "        border-collapse: collapse;\n",
+       "        border-spacing: 0;\n",
+       "        border: 1px solid #ccc;\n",
+       "        overflow: hidden;\n",
+       "        font-family: Arial, sans-serif;\n",
+       "        font-size: 14px;\n",
+       "        line-height: 1.2;\n",
+       "        color: #333;\n",
+       "        background-color: #fff;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border: 1px solid #ccc;\n",
+       "        padding: 4px 8px;\n",
+       "        text-align: left;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tr:nth-child(odd) {\n",
+       "        background-color: #f9f9f9;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td:last_child, .dataframe th:last_child {\n",
+       "        border-right: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th:first_child, .dataframe td:first_child {\n",
+       "        border-left: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-bottom: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        border-bottom: 2px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-right: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tr:last_child td, .dataframe tr:last_child th {\n",
+       "        border-bottom: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-left: 1px solid #ccc;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th:first_child, .dataframe td:first_child {\n",
+       "        border-left: 0;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe th {\n",
+       "        font-weight: bold;\n",
+       "        text-align: right;\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "    .dataframe td, .dataframe th {\n",
+       "        border-top: 1px solid #ccc;\n",
+       "    }\n",
+       "    .dataframe thead th {\n",
+       "        border-top: 0;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>titulo</th>\n",
+       "      <th>ano</th>\n",
+       "      <th>rating</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>Dracula</td>\n",
+       "      <td>1931</td>\n",
+       "      <td>7.5</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>Frankenstein</td>\n",
+       "      <td>1931</td>\n",
+       "      <td>7.8</td>\n",
+       "    </tr>\n       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>The Exorcist</td>\n",
+       "      <td>1973</td>\n",
+       "      <td>8.1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>Psycho</td>\n",
+       "      <td>1960</td>\n",
+       "      <td>8.5</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>The Shining</td>\n",
+       "      <td>1980</td>\n",
+       "      <td>8.4</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "    titulo  ano  rating\n",
+       "0  Dracula  1931     7.5\n",
+       "1  Frankenstein  1931     7.8\n",
+       "2  The Exorcist  1973     8.1\n",
+       "3  Psycho  1960     8.5\n",
+       "4  The Shining  1980     8.4"
+      ]
+     },
+     "execution_count": 21,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# 5 películas más antiguas\n",
+    "print(\"5 películas más antiguas:\")\n",
+    "imdb_titulos.nsmallest(5, 'ano')[['titulo', 'ano', 'rating']]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Películas con 'Dracula': 2\n",
+       "    titulo  ano  rating\n",
+       "0  Dracula  1931     7.5\n",
+       "1  Dracula  1958     7.4"
+      ]
+     },
+     "execution_count": 22,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Películas con 'Dracula'\n",
+    "dracula = imdb_titulos[imdb_titulos['titulo'].str.contains('Dracula', case=False, na=False)]\n",
+    "print(f\"Películas con 'Dracula': {len(dracula)}\")\n",
+    "print(dracula[['titulo', 'ano', 'rating']])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "10 títulos más repetidos:\n",
+       "Dracula             2\n",
+       "Romeo and Juliet    2\n",
+       "The Godfather       2\n",
+       "The Godfather Part II    1\n",
+       "The Dark Knight     1\n",
+       "12 Angry Men        1\n",
+       "Suicide Squad       1\n",
+       "Frankenstein        1\n",
+       "The Exorcist        1\n",
+       "Psycho              1\n",
+       "Name: titulo, dtype: int64"
+      ]
+     },
+     "execution_count": 23,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# 10 títulos más repetidos\n",
+    "print(\"10 títulos más repetidos:\")\n",
+    "titulos_mas_repetidos = imdb_titulos['titulo'].value_counts().head(10)\n",
+    "print(titulos_mas_repetidos)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Películas tituladas 'Romeo and Juliet': 2\n",
+       "Primera película 'Romeo and Juliet': 1968"
+      ]
+     },
+     "execution_count": 24,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Primera película titulada 'Romeo and Juliet'\n",
+    "romeo_y_juliet = imdb_titulos[imdb_titulos['titulo'] == 'Romeo and Juliet']\n",
+    "print(f\"Películas tituladas 'Romeo and Juliet': {len(romeo_y_juliet)}\")\n",
+    "print(f\"Primera película 'Romeo and Juliet': {romeo_y_juliet['ano'].min()}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Películas con 'Exorcist' ordenadas por año:\n",
+       "         titulo  ano  rating\n",
+       "2  The Exorcist  1973     8.1\n",
+       "23  Exorcist II  1977     4.3"
+      ]
+     },
+     "execution_count": 25,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Películas que contienen 'Exorcist' ordenadas por año\n",
+    "exorcist = imdb_titulos[imdb_titulos['titulo'].str.contains('Exorcist', case=False, na=False)]\n",
+    "print(\"Películas con 'Exorcist' ordenadas por año:\")\n",
+    "print(exorcist.sort_values('ano')[['titulo', 'ano', 'rating']])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Películas en 1950: 0"
+      ]
+     },
+     "execution_count": 26,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Películas en 1950\n",
+    "pelis_1950 = imdb_titulos[imdb_titulos['ano'] == 1950]\n",
+    "print(f\"Películas en 1950: {len(pelis_1950)}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Películas entre 1950 y 1959: 0"
+      ]
+     },
+     "execution_count": 27,
+     "metadata": {},
+     "output_type": "execute_result
